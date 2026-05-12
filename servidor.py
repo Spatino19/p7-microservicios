@@ -2,11 +2,15 @@ from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
-@app.route('/sumar', methods=['POST'])
-def sumar():
+def get_operands():
     data = request.get_json()
     a = data.get('operandoA')
     b = data.get('operandoB')
+    return a, b
+
+@app.route('/sumar', methods=['POST'])
+def sumar():
+    a, b = get_operands()
     resultado = a + b
     return jsonify({
         "resultado": resultado
@@ -14,9 +18,7 @@ def sumar():
     
 @app.route('/restar', methods=['POST'])
 def restar():
-    data = request.get_json()
-    a = data.get('operandoA')
-    b = data.get('operandoB')
+    a, b = get_operands()
     resultado = a - b
     return jsonify({
         "resultado": resultado
@@ -24,9 +26,7 @@ def restar():
     
 @app.route('/multiplicar', methods=['POST'])
 def multiplicar():
-    data = request.get_json()
-    a = data.get('operandoA')
-    b = data.get('operandoB')
+    a, b = get_operands()
     resultado = a * b
     return jsonify({
         "resultado": resultado
@@ -34,9 +34,7 @@ def multiplicar():
     
 @app.route('/dividir', methods=['POST'])
 def dividir():
-    data = request.get_json()
-    a = data.get('operandoA')
-    b = data.get('operandoB')
+    a, b = get_operands()
     if b == 0:
         return jsonify({
             "error": "No se puede dividir por cero"
