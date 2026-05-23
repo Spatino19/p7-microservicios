@@ -1,7 +1,7 @@
 import argparse
 import requests
 
-ALLOWED_OPERATIONS = {'sumar', 'restar', 'multiplicar', 'dividir'}
+OPERACIONES = {'sumar', 'restar', 'multiplicar', 'dividir'}
 
 
 def solicitar_operacion(host: str, operacion: str, a: float, b: float) -> float:
@@ -24,7 +24,7 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         'operacion',
-        choices=sorted(ALLOWED_OPERATIONS),
+        choices=sorted(OPERACIONES),
     )
     parser.add_argument('a', type=float)
     parser.add_argument('b', type=float)
