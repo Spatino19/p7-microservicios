@@ -1,7 +1,12 @@
 import argparse
 import requests
 
-OPERACIONES = {'sumar', 'restar', 'multiplicar', 'dividir'}
+SERVICIOS = { #puerto de cada servicio
+    'sumar': 5001,
+    'restar': 5002,
+    'multiplicar': 5003,
+    'dividir': 5004,
+}
 
 
 def solicitar_operacion(host: str, operacion: str, a: float, b: float) -> float:
@@ -24,23 +29,24 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         'operacion',
-        choices=sorted(OPERACIONES),
+        choices=sorted(SERVICIOS),
     )
     parser.add_argument('a', type=float)
     parser.add_argument('b', type=float)
     parser.add_argument(
         '--host',
-        default='servidor:5000',
+        default='localhost',
     )
     return parser.parse_args()
 
 
 if __name__ == '__main__':
     args = parse_args()
-    print("HOST USADO:", args.host)
+    host = f'{args.host}:{SERVICIOS[args.operacion]}' #'host:puerto'
+    print("HOST USADO:", host)
 
     try:
-        resultado = solicitar_operacion(args.host, args.operacion, args.a, args.b)
+        resultado = solicitar_operacion(host, args.operacion, args.a, args.b)
         print('Resultado:', resultado)
     except Exception as e:
         print(str(e))

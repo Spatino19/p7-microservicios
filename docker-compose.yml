@@ -1,12 +1,29 @@
 services:
-  servidor:
-    build: .
+  suma:
+    build: ./suma
     ports:
       - "5001:5000"
-    command: ["python3", "servidor.py"]
+
+  resta:
+    build: ./resta
+    ports:
+      - "5002:5000"
+
+  multiplicacion:
+    build: ./multiplicacion
+    ports:
+      - "5003:5000"
+
+  division:
+    build: ./division
+    ports:
+      - "5004:5000"
 
   cliente:
     build: .
     depends_on:
-      - servidor
-    entrypoint: ["python3", "cliente.py"]
+      - suma
+      - resta
+      - multiplicacion
+      - division
+    entrypoint: ["python3","cliente.py"]
