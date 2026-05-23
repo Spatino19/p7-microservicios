@@ -1,0 +1,12 @@
+services:
+  servidor:
+    build: .
+    ports:
+      - "5001:5000"
+    command: ["python3", "servidor.py"]
+
+  cliente:
+    build: .
+    depends_on:
+      - servidor
+    entrypoint: ["python3", "cliente.py"]

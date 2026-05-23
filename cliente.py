@@ -30,13 +30,14 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument('b', type=float)
     parser.add_argument(
         '--host',
-        default='localhost:5001',
+        default='servidor:5000',
     )
     return parser.parse_args()
 
 
 if __name__ == '__main__':
     args = parse_args()
+    print("HOST USADO:", args.host)
 
     try:
         resultado = solicitar_operacion(args.host, args.operacion, args.a, args.b)
