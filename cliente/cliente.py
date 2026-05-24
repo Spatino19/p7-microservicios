@@ -1,11 +1,20 @@
 import argparse
 import requests
 
+OPERACIONES = ['sumar', 'restar', 'multiplicar', 'dividir']
 SERVICIOS = { #puerto de cada servicio
-    'sumar': 5001,
-    'restar': 5002,
-    'multiplicar': 5003,
-    'dividir': 5004,
+    'docker': {
+        'sumar': 5001,
+        'restar': 5002,
+        'multiplicar': 5003,
+        'dividir': 5004,
+    },
+    'k8s': {
+        'sumar': 30001,
+        'restar': 30002,
+        'multiplicar': 30003,
+        'dividir': 30004,
+    },
 }
 
 
@@ -29,20 +38,31 @@ def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         'operacion',
-        choices=sorted(SERVICIOS),
+        choices=sorted(OPERACIONES),
     )
     parser.add_argument('a', type=float)
     parser.add_argument('b', type=float)
     parser.add_argument(
+        '-m', '--modo',
+        choices=sorted(SERVICIOS.keys()),
+        default='docker',
+    )
+    parser.add_argument(
         '--host',
         default='localhost',
+    )
+    parser.add_argument(
+        '-p', '--port',
+        type=int,
     )
     return parser.parse_args()
 
 
 if __name__ == '__main__':
     args = parse_args()
-    host = f'{args.host}:{SERVICIOS[args.operacion]}' #'host:puerto'
+    puerto = args.port if args.port is not None else SERVICIOS[args.modo][args.operacion]
+
+    host = f'{args.host}:{puerto}' #'host:puerto'
     print("HOST USADO:", host)
 
     try:
