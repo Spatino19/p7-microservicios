@@ -3,3 +3,4 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install -r requirements.txt
 COPY cliente.py .
+ENTRYPOINT ["python3", "cliente.py"]

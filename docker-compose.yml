@@ -18,12 +18,3 @@ services:
     build: ./division
     ports:
       - "5004:5000"
-
-  cliente:
-    build: .
-    depends_on:
-      - suma
-      - resta
-      - multiplicacion
-      - division
-    entrypoint: ["python3","cliente.py"]
