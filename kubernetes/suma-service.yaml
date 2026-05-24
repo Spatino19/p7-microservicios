@@ -1,16 +1,13 @@
 apiVersion: v1
 kind: Service
 metadata:
-  annotations:
-    kompose.cmd: kompose convert -o kubernetes/
-    kompose.version: 1.38.0 (HEAD)
-  labels:
-    io.kompose.service: suma
-  name: suma
+  name: suma-service
 spec:
-  ports:
-    - name: "5001"
-      port: 5001
-      targetPort: 5000
+  type: NodePort
   selector:
-    io.kompose.service: suma
+    app: suma
+  ports:
+    - port: 80
+      targetPort: 5000
+      protocol: TCP
+      nodePort: 30001

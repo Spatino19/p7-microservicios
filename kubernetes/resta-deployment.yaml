@@ -1,29 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  annotations:
-    kompose.cmd: kompose convert -o kubernetes/
-    kompose.version: 1.38.0 (HEAD)
-  labels:
-    io.kompose.service: resta
   name: resta
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
-      io.kompose.service: resta
+      app: resta
   template:
     metadata:
-      annotations:
-        kompose.cmd: kompose convert -o kubernetes/
-        kompose.version: 1.38.0 (HEAD)
       labels:
-        io.kompose.service: resta
+        app: resta
     spec:
       containers:
-        - image: resta
-          name: resta
+        - name: resta
+          image: resta:latest
+          imagePullPolicy: Never
           ports:
             - containerPort: 5000
-              protocol: TCP
-      restartPolicy: Always

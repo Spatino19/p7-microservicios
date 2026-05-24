@@ -1,29 +1,20 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  annotations:
-    kompose.cmd: kompose convert -o kubernetes/
-    kompose.version: 1.38.0 (HEAD)
-  labels:
-    io.kompose.service: multiplicacion
   name: multiplicacion
 spec:
-  replicas: 1
+  replicas: 3
   selector:
     matchLabels:
-      io.kompose.service: multiplicacion
+      app: multiplicacion
   template:
     metadata:
-      annotations:
-        kompose.cmd: kompose convert -o kubernetes/
-        kompose.version: 1.38.0 (HEAD)
       labels:
-        io.kompose.service: multiplicacion
+        app: multiplicacion
     spec:
       containers:
-        - image: multiplicacion
-          name: multiplicacion
+        - name: multiplicacion
+          image: multiplicacion:latest
+          imagePullPolicy: Never
           ports:
             - containerPort: 5000
-              protocol: TCP
-      restartPolicy: Always

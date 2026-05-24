@@ -1,16 +1,13 @@
 apiVersion: v1
 kind: Service
 metadata:
-  annotations:
-    kompose.cmd: kompose convert -o kubernetes/
-    kompose.version: 1.38.0 (HEAD)
-  labels:
-    io.kompose.service: multiplicacion
-  name: multiplicacion
+  name: multiplicacion-service
 spec:
-  ports:
-    - name: "5003"
-      port: 5003
-      targetPort: 5000
+  type: NodePort
   selector:
-    io.kompose.service: multiplicacion
+    app: multiplicacion
+  ports:
+    - port: 80
+      targetPort: 5000
+      protocol: TCP
+      nodePort: 30003
