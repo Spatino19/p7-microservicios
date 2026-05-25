@@ -1,6 +1,10 @@
 from flask import Flask, request, jsonify
+import socket
 
 app = Flask(__name__)
+
+pod = socket.gethostname()
+ip_address = socket.gethostbyname(pod)
 
 @app.route('/restar', methods=['POST'])
 def restar():
@@ -10,7 +14,9 @@ def restar():
     b = data.get('operandoB')
 
     return jsonify({
-        'resultado': a - b
+        'resultado': a - b,
+        'pod': pod,
+        'ip': ip_address
     })
 
 if __name__ == '__main__':

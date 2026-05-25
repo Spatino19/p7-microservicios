@@ -28,7 +28,7 @@ def solicitar_operacion(host: str, operacion: str, a: float, b: float) -> float:
     response_data = response.json()
 
     if response.status_code == 200:
-        return response_data.get('resultado')
+        return response_data
 
     error_message = response_data.get('error', 'Error desconocido')
     raise Exception(f'Error en la operación {operacion}: {error_message}')
@@ -67,6 +67,6 @@ if __name__ == '__main__':
 
     try:
         resultado = solicitar_operacion(host, args.operacion, args.a, args.b)
-        print('Resultado:', resultado)
+        print(f"RESULTADO: {resultado['resultado']}, POD: {resultado['pod']}, IP: {resultado['ip']}")
     except Exception as e:
         print(str(e))

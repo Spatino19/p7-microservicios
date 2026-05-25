@@ -1,6 +1,10 @@
 from flask import Flask, request, jsonify
+import socket
 
 app = Flask(__name__)
+
+pod = socket.gethostname()
+ip_address = socket.gethostbyname(pod)
 
 @app.route('/dividir', methods=['POST'])
 def dividir():
@@ -15,7 +19,9 @@ def dividir():
         }), 400
         
     return jsonify({
-        'resultado': a / b
+        'resultado': a / b,
+        'pod': pod,
+        'ip': ip_address
     })
 
 if __name__ == '__main__':
